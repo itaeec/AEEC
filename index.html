@@ -10,7 +10,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KVWL6LB');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<link rel="preload" as="image" href="/img/brand/opener-photo.jpg" />
+<link rel="preload" as="image" href="/img/brand/tommy-pop.webp" fetchpriority="high" />
+<link rel="preload" as="image" href="/img/brand/opener-photo.webp" />
 <title>Childcare &amp; Kindergarten in Altona VIC 3018 | Altona Early Education Centre</title>
 <meta name="description" content="Boutique family-owned childcare &amp; funded kindergarten at 40 Sargood St, Altona VIC 3018. Ages 6 weeks–6 years, Beach &amp; Bush Kinder, chef-cooked meals, 7am–6pm Mon–Fri. Book a tour: (03) 9398 5229." />
 <link rel="canonical" href="https://www.altonaearlyeducation.com.au/" />
@@ -836,14 +837,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
     <div class="xshadow" id="xshadow" aria-hidden="true"></div>
     <div class="xmedia" id="xmedia">
-      <img src="/img/brand/opener-photo.jpg" alt="A children's paper craft scene: teal paper with golden seaweed cutouts and an empty cream card" id="ximg" />
+      <img src="/img/brand/opener-photo.webp" width="1376" height="768" alt="A children's paper craft scene: teal paper with golden seaweed cutouts and an empty cream card" id="ximg" />
     </div>
     <div class="xframe" id="xframe" aria-hidden="true">
       <i class="e" id="xfT"></i><i class="e" id="xfB"></i><i class="e" id="xfL"></i><i class="e" id="xfR"></i>
       <i class="c tl" id="xfTL"></i><i class="c tr" id="xfTR"></i><i class="c bl" id="xfBL"></i><i class="c br" id="xfBR"></i>
     </div>
     <div class="xpop" id="xpop" aria-hidden="true">
-      <img src="/img/brand/tommy-pop.png" alt="" />
+      <img src="/img/brand/tommy-pop.webp" alt="" width="1000" height="558" fetchpriority="high" />
     </div>
     <div class="seaweed sw1" aria-hidden="true"><svg viewBox="0 0 60 90"><path d="M30 90 C28 70 18 66 16 50 C15 40 22 36 24 28 C20 30 12 34 10 24 C8 14 18 8 24 12 C22 4 30 0 34 6 C38 0 48 4 46 14 C45 20 40 22 36 24 C44 24 52 30 50 40 C48 50 38 48 36 44 C40 56 34 68 34 90 Z"/></svg></div>
     <div class="seaweed sw2" aria-hidden="true"><svg viewBox="0 0 60 90"><path d="M30 90 C28 70 18 66 16 50 C15 40 22 36 24 28 C20 30 12 34 10 24 C8 14 18 8 24 12 C22 4 30 0 34 6 C38 0 48 4 46 14 C45 20 40 22 36 24 C44 24 52 30 50 40 C48 50 38 48 36 44 C40 56 34 68 34 90 Z"/></svg></div>
@@ -1197,6 +1198,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     box.addEventListener('mouseleave',start);
 
     // One source of truth: pull the first photo of each section from gallery.html.
+    // Wait until the slideshow is near the screen, so its big photos don't slow the first load.
+    function init(){
     fetch('gallery.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(html){
       var doc=new DOMParser().parseFromString(html,'text/html');
       var list=[];
@@ -1207,6 +1210,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       });
       build(list.length?list:FALLBACK);
     }).catch(function(){ build(FALLBACK); });
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); init(); } },{rootMargin:'600px 0px'});
+      io.observe(box);
+    } else init();
   })();
   </script>
 </section>

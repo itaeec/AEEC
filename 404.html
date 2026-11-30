@@ -287,6 +287,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .seaweed.sw3 { left: 6%; top: 12%; transform: rotate(-10deg) scale(0.7); }
   .xtitle {
     position: absolute;
+    will-change: opacity;
     top: 8%;
     left: 0; right: 0;
     z-index: 5;
@@ -310,22 +311,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .xhalves .amp { color: var(--gold-deep); }
   .xmedia {
     position: absolute;
-    left: 50%; top: 58%; /* sits lower — clear air between title and photo */
-    transform: translate(-50%, -50%);
+    left: 0; top: 0; /* JS moves it with a transform (whole pixels, same as the frame) */
     z-index: 3;
     overflow: hidden;
     border-radius: 22px;
-    border: 5px solid var(--card); /* pasted-photo white frame */
+    border: 0; /* the white frame is drawn by .xframe below */
+  }
+  /* pasted-photo white frame: four solid edges (scaled) + four corner arcs
+     (moved). Solid-colour pieces need no repainting, so phones only move
+     layers while the card grows. */
+  .xframe { position: absolute; inset: 0; z-index: 3; pointer-events: none; will-change: opacity; }
+  .xframe i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; will-change: transform; }
+  .xframe .e { width: 1px; height: 1px; background: var(--card); }
+  .xframe .c { width: 22px; height: 22px; border: 5px solid var(--card); }
+  .xframe .tl { border-right: 0; border-bottom: 0; border-top-left-radius: 22px; }
+  .xframe .tr { border-left: 0; border-bottom: 0; border-top-right-radius: 22px; }
+  .xframe .bl { border-right: 0; border-top: 0; border-bottom-left-radius: 22px; }
+  .xframe .br { border-left: 0; border-top: 0; border-bottom-right-radius: 22px; }
+  /* the card's paper shadow lives on its own fixed-size layer (a shadow that
+     grows every frame is expensive to repaint on phones) and simply fades out */
+  .xshadow {
+    position: absolute;
+    left: 50%; top: 58%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    border-radius: 22px;
     box-shadow: 0 28px 64px -22px rgba(20, 80, 78, 0.38);
-    will-change: width, height, border-radius;
+    pointer-events: none;
+    will-change: opacity;
   }
   .xmedia img {
     position: absolute;
-    left: 50%; top: 50%;
+    left: 0; top: 0;
     width: 100vw; height: 100vh;
     object-fit: cover;
-    transform: translate(-50%, -50%) scale(1.12);
-    will-change: transform;
+    will-change: transform; /* one fixed size; JS only slides it */
   }
   /* pop-out turtle layer — the cutout floats above the clipped frame */
   .xpop {
@@ -337,7 +357,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     z-index: 4;
     pointer-events: none;
     filter: drop-shadow(0 26px 22px rgba(24, 84, 80, 0.38));
-    will-change: width, top;
+    will-change: transform;
+  }
+  @media (max-width: 860px) {
+    /* phones: a lighter shadow blur — it is re-rendered every frame while Tommy bobs */
+    .xpop { filter: drop-shadow(0 14px 10px rgba(24, 84, 80, 0.34)); }
   }
   .xpop img {
     display: block;
@@ -370,6 +394,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     opacity: 0;
     transform: translateY(16px);
     pointer-events: none;
+    will-change: transform, opacity;
   }
   .xcap.show { pointer-events: auto; }
   .xcap h2 { margin: 0 0 8px; font-family: var(--round); font-size: 1.25rem; color: var(--ink); }
@@ -390,6 +415,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     flex-direction: column;
     align-items: center;
     gap: 6px;
+    will-change: opacity;
   }
   .xcue .rail { width: 2px; height: 28px; border-radius: 2px; background: linear-gradient(var(--teal), transparent); }
 
@@ -405,7 +431,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       width: min(86vw, 960px) !important;
       aspect-ratio: 16 / 9;
       height: auto !important;
+      box-shadow: 0 28px 64px -22px rgba(20, 80, 78, 0.38);
+      border: 5px solid var(--card);
     }
+    .xshadow, .xframe { display: none; }
     .xcap { position: static; opacity: 1 !important; transform: none !important; pointer-events: auto; margin: 26px auto 0; }
     .xcue { display: none; }
   }
@@ -684,14 +713,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
 </style>
 <style>
-  .nf { background: var(--tint); background-image: radial-gradient(rgba(28,169,166,0.09) 3px, transparent 3px); background-size: 36px 36px;
-        padding: clamp(40px, 8vh, 90px) 20px clamp(50px, 8vh, 90px); text-align: center; }
-  .nf img { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 18px 20px rgba(24,84,80,.25)); animation: nfbob 2.6s ease-in-out infinite; }
-  @keyframes nfbob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
-  @media (prefers-reduced-motion: reduce) { .nf img { animation: none; } }
-  .nf h1 { font-family: var(--round); font-size: clamp(1.9rem, 5vw, 3rem); margin: 18px 0 8px; color: var(--ink); }
-  .nf p { color: var(--ink-dim); max-width: 46ch; margin: 0 auto 26px; font-size: 1.05rem; }
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; background: var(--tint); }
+  .nf { flex: 1; position: relative; overflow: hidden; min-height: 560px; text-align: center;
+        background: var(--tint); background-image: radial-gradient(rgba(28,169,166,0.10) 3px, transparent 3px); background-size: 36px 36px;
+        padding: clamp(28px, 6vh, 64px) 20px 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .nf .copy { position: relative; z-index: 3; cursor: auto; display: inline-block; }
+  .nf h1 { font-family: var(--round); font-size: clamp(2rem, 6vw, 3.4rem); margin: 0 0 6px; color: var(--ink); }
+  .nf p { color: var(--ink-dim); margin: 0 auto 22px; font-size: 1.08rem; }
   .nf .actions { justify-content: center; }
+  .nf .hint { margin-top: 14px; font-size: .95rem; color: var(--teal-deep, #12807D); font-weight: 700; }
+  #tommy { position: absolute; left: 0; top: 0; z-index: 2; width: min(540px, 82vw); height: auto; pointer-events: none;
+            filter: drop-shadow(0 18px 18px rgba(24,84,80,.25)); will-change: transform; user-select: none; -webkit-user-drag: none; }
+  .bub { position: absolute; z-index: 1; border-radius: 50%; pointer-events: none;
+          border: 2px solid rgba(255,255,255,.9); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,.15) 45%, rgba(28,169,166,.12));
+          animation: rise var(--d, 1.6s) ease-out forwards; }
+  @keyframes rise { from { transform: translate(-50%, -50%) scale(.4); opacity: .95; } to { transform: translate(calc(-50% + var(--x, 0px)), calc(-50% - var(--h, 160px))) scale(1); opacity: 0; } }
+  .weed { position: absolute; bottom: -10px; width: 26px; border-radius: 30px 30px 0 0; background: #58B26A; opacity: .55; transform-origin: bottom center;
+           animation: sway 4s ease-in-out infinite alternate; z-index: 0; pointer-events: none; }
+  @keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+  @media (prefers-reduced-motion: reduce) { .weed, .bub { animation: none; } .bub { display: none; } }
 </style>
 </head>
 <body>
@@ -740,26 +781,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   });
 })();
 </script>
-<section class="nf">
-  <img src="/img/brand/tommy-loader.png" alt="Tommy the Turtle" width="320" height="178">
-  <h1>Oops — this page swam away!</h1>
-  <p>Tommy couldn't find the page you were looking for. It may have moved when we updated our website.</p>
-  <div class="actions">
-    <a class="btn solid" href="/">Go to the homepage</a>
-    <a class="btn soft" href="/gallery.html">See our gallery</a>
-    <a class="btn soft" href="/#contact">Contact us</a>
-  </div>
-</section>
-<svg class="wave to-foot" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true" style="background:var(--tint)"><path class="rip" d="M0,10.6 L52,9.0 L82,8.4 L125,20.0 L185,10.4 L214,14.3 L271,13.2 L335,10.1 L388,8.4 L430,19.1 L475,15.3 L533,21.4 L585,18.6 L629,8.6 L661,13.2 L713,8.7 L744,12.4 L777,15.0 L838,21.4 L875,16.7 L937,22.1 L996,18.2 L1033,22.1 L1090,18.7 L1146,11.6 L1196,20.7 L1251,9.2 L1285,15.5 L1333,18.2 L1392,15.1 L1432,11.9 L1440,15 L1440,44 L0,44 Z"/><path d="M0,19.6 L52,18.0 L82,17.4 L125,29.0 L185,19.4 L214,23.3 L271,22.2 L335,19.1 L388,17.4 L430,28.1 L475,24.3 L533,30.4 L585,27.6 L629,17.6 L661,22.2 L713,17.7 L744,21.4 L777,24.0 L838,30.4 L875,25.7 L937,31.1 L996,27.2 L1033,31.1 L1090,27.7 L1146,20.6 L1196,29.7 L1251,18.2 L1285,24.5 L1333,27.2 L1392,24.1 L1432,20.9 L1440,24 L1440,44 L0,44 Z"/></svg><footer class="site">
-  <div class="inner">
-    <div class="fbrand">
-      <img src="/img/brand/aeec-logo.png" alt="" aria-hidden="true" />
-      <span>Altona Early Education Centre</span>
+<main class="nf" id="pond">
+  <span class="weed" style="left:4%;height:120px"></span><span class="weed" style="left:8%;height:80px;animation-delay:-1.5s"></span>
+  <span class="weed" style="right:6%;height:140px;animation-delay:-.8s"></span><span class="weed" style="right:11%;height:90px;animation-delay:-2.2s"></span>
+  <div class="copy">
+    <h1>Oops, this page swam away!</h1>
+    <p>Let's get you back to the right place.</p>
+    <div class="actions">
+      <a class="btn solid" href="/" id="goback">&larr; Go back</a>
+      <a class="btn soft" href="/">Homepage</a>
+      <a class="btn soft" href="/contact/">Contact us</a>
     </div>
-    <small>40 Sargood St, Altona VIC 3018 · (03) 9398 5229 · Where love and learning come together · <a href="https://www.altonaearlyeducation.com.au/">altonaearlyeducation.com.au</a></small>
-    <small class="fsub" style="display:block;margin-top:8px">Suburbs we serve: <a href="/childcare-altona/">Altona</a> · <a href="/altona-meadows/">Altona Meadows</a> · <a href="/laverton-north-child-care/">Laverton</a> · <a href="/newport-childcare-centre/">Newport</a> · <a href="/seabrook-childcare-centre/">Seabrook</a> · <a href="/seaholme-childcare-kindergarten/">Seaholme</a> · <a href="/south-kingsville/">South Kingsville</a> · <a href="/williams-landing/">Williams Landing</a> · <a href="/williamstown-north-childcare/">Williamstown North</a> · <a href="/western-suburbs/">Western Suburbs</a> · <a href="/kindergarten-western-suburbs/">Kindergarten</a></small>
+    <p class="hint">Tap the water and Tommy will swim to you 🐢</p>
   </div>
-</footer>
+  <img id="tommy" src="/img/brand/tommy-swim.png" alt="Tommy the Turtle" width="547" height="417" draggable="false">
+</main>
+<script>
+(function () {
+  var back = document.getElementById('goback');
+  if (document.referrer && document.referrer.indexOf(location.host) !== -1 && history.length > 1) {
+    back.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+  } else { back.style.display = 'none'; }
+
+  var pond = document.getElementById('pond'), t = document.getElementById('tommy');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, x, y, tx, ty, face = 1, flip = 1, spin = 0, last = 0, idle = 0;
+  function size() { W = t.offsetWidth; H = t.offsetHeight; }
+  function home() { size(); var r = pond.getBoundingClientRect(), c = pond.querySelector('.copy').getBoundingClientRect();
+    return [r.width / 2 - W / 2, Math.max(c.bottom - r.top + 10, r.height - H - 30)]; }
+  size(); var h = home(); x = tx = h[0]; y = ty = h[1];
+  function bubbles(px, py, n) {
+    if (still) return;
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement('span'), s = 10 + Math.random() * 22;
+      b.className = 'bub'; b.style.width = b.style.height = s + 'px';
+      b.style.left = (px + (Math.random() - .5) * 40) + 'px'; b.style.top = (py + (Math.random() - .5) * 20) + 'px';
+      b.style.setProperty('--x', ((Math.random() - .5) * 60) + 'px'); b.style.setProperty('--h', (120 + Math.random() * 160) + 'px');
+      b.style.setProperty('--d', (1.2 + Math.random() * 1.2) + 's'); b.style.animationDelay = (i * 0.06) + 's';
+      b.addEventListener('animationend', function () { this.remove(); }); pond.appendChild(b);
+    }
+  }
+  pond.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.copy a, .copy button')) return;
+    var r = pond.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    var onT = px > x && px < x + W && py > y && py < y + H;
+    bubbles(px, py, onT ? 14 : 6);
+    if (onT) { spin += 360; return; }
+    tx = Math.min(Math.max(px - W / 2, -W * .2), r.width - W * .8); ty = Math.min(Math.max(py - H / 2, 0), r.height - H * .7);
+  });
+  window.addEventListener('resize', function () { var h = home(); tx = x = h[0]; ty = y = h[1]; });
+  function frame(now) {
+    var dt = Math.min(50, now - (last || now)); last = now;
+    var dx = tx - x, dy = ty - y, d = Math.hypot(dx, dy);
+    if (still) { x = tx; y = ty; } else { x += dx * 0.045 * dt / 16; y += dy * 0.045 * dt / 16; }
+    if (Math.abs(dx) > 4) face = dx < 0 ? -1 : 1;
+    flip += (face - flip) * 0.15;
+    idle += dt;
+    var bob = still ? 0 : Math.sin(idle / 420) * 8, tilt = Math.max(-18, Math.min(18, dy * 0.08)) * (face);
+    var r = spin ? (spin = Math.max(0, spin - 12 * dt / 16), spin) : 0;
+    t.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y + bob).toFixed(1) + 'px) rotate(' + (tilt + r).toFixed(1) + 'deg) scaleX(' + flip.toFixed(3) + ')';
+    if (!still && d > 30 && Math.random() < 0.06) bubbles(x + (face > 0 ? W * .85 : W * .15), y + H * .4, 1);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 <script>
 (function () {
   var b = document.getElementById('burger'), n = document.getElementById('mainnav');

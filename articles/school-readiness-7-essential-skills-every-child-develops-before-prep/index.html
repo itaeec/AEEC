@@ -303,6 +303,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .seaweed.sw3 { left: 6%; top: 12%; transform: rotate(-10deg) scale(0.7); }
   .xtitle {
     position: absolute;
+    will-change: opacity;
     top: 8%;
     left: 0; right: 0;
     z-index: 5;
@@ -326,22 +327,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .xhalves .amp { color: var(--gold-deep); }
   .xmedia {
     position: absolute;
-    left: 50%; top: 58%; /* sits lower — clear air between title and photo */
-    transform: translate(-50%, -50%);
+    left: 0; top: 0; /* JS moves it with a transform (whole pixels, same as the frame) */
     z-index: 3;
     overflow: hidden;
     border-radius: 22px;
-    border: 5px solid var(--card); /* pasted-photo white frame */
+    border: 0; /* the white frame is drawn by .xframe below */
+  }
+  /* pasted-photo white frame: four solid edges (scaled) + four corner arcs
+     (moved). Solid-colour pieces need no repainting, so phones only move
+     layers while the card grows. */
+  .xframe { position: absolute; inset: 0; z-index: 3; pointer-events: none; will-change: opacity; }
+  .xframe i { position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; will-change: transform; }
+  .xframe .e { width: 1px; height: 1px; background: var(--card); }
+  .xframe .c { width: 22px; height: 22px; border: 5px solid var(--card); }
+  .xframe .tl { border-right: 0; border-bottom: 0; border-top-left-radius: 22px; }
+  .xframe .tr { border-left: 0; border-bottom: 0; border-top-right-radius: 22px; }
+  .xframe .bl { border-right: 0; border-top: 0; border-bottom-left-radius: 22px; }
+  .xframe .br { border-left: 0; border-top: 0; border-bottom-right-radius: 22px; }
+  /* the card's paper shadow lives on its own fixed-size layer (a shadow that
+     grows every frame is expensive to repaint on phones) and simply fades out */
+  .xshadow {
+    position: absolute;
+    left: 50%; top: 58%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    border-radius: 22px;
     box-shadow: 0 28px 64px -22px rgba(20, 80, 78, 0.38);
-    will-change: width, height, border-radius;
+    pointer-events: none;
+    will-change: opacity;
   }
   .xmedia img {
     position: absolute;
-    left: 50%; top: 50%;
+    left: 0; top: 0;
     width: 100vw; height: 100vh;
     object-fit: cover;
-    transform: translate(-50%, -50%) scale(1.12);
-    will-change: transform;
+    will-change: transform; /* one fixed size; JS only slides it */
   }
   /* pop-out turtle layer — the cutout floats above the clipped frame */
   .xpop {
@@ -353,7 +373,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     z-index: 4;
     pointer-events: none;
     filter: drop-shadow(0 26px 22px rgba(24, 84, 80, 0.38));
-    will-change: width, top;
+    will-change: transform;
+  }
+  @media (max-width: 860px) {
+    /* phones: a lighter shadow blur — it is re-rendered every frame while Tommy bobs */
+    .xpop { filter: drop-shadow(0 14px 10px rgba(24, 84, 80, 0.34)); }
   }
   .xpop img {
     display: block;
@@ -386,6 +410,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     opacity: 0;
     transform: translateY(16px);
     pointer-events: none;
+    will-change: transform, opacity;
   }
   .xcap.show { pointer-events: auto; }
   .xcap h2 { margin: 0 0 8px; font-family: var(--round); font-size: 1.25rem; color: var(--ink); }
@@ -406,6 +431,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     flex-direction: column;
     align-items: center;
     gap: 6px;
+    will-change: opacity;
   }
   .xcue .rail { width: 2px; height: 28px; border-radius: 2px; background: linear-gradient(var(--teal), transparent); }
 
@@ -421,7 +447,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       width: min(86vw, 960px) !important;
       aspect-ratio: 16 / 9;
       height: auto !important;
+      box-shadow: 0 28px 64px -22px rgba(20, 80, 78, 0.38);
+      border: 5px solid var(--card);
     }
+    .xshadow, .xframe { display: none; }
     .xcap { position: static; opacity: 1 !important; transform: none !important; pointer-events: auto; margin: 26px auto 0; }
     .xcue { display: none; }
   }
@@ -681,6 +710,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @keyframes navDrop{ from{ opacity:0; transform: translateY(-10px) scaleY(.97); } to{ opacity:1; transform:none; } }
   @keyframes navItem{ from{ opacity:0; transform: translateY(-8px); } to{ opacity:1; transform:none; } }
   @media (prefers-reduced-motion: reduce){ .burger{transition:none} nav.main.open, nav.main.open > *{ animation:none } }
+  /* ---- testimonials ---- */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; align-items: start; }
+  @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } }
+  .quotes.all { display: block; columns: 3 290px; column-gap: 24px; margin-top: 10px; }
+  .quotes.all .tq { break-inside: avoid; margin: 0 0 40px; display: inline-block; width: 100%; }
+  .tq { margin: 0; background: var(--card); border: 2px dashed var(--line); border-radius: 18px; padding: 34px 26px 22px; box-shadow: var(--shadow); position: relative; }
+  .quotes .tq:nth-child(odd) { transform: rotate(-.5deg); } .quotes .tq:nth-child(even) { transform: rotate(.5deg); }
+  .tq::before { content: "\201C"; position: absolute; top: -30px; left: 16px; font-family: Georgia, "Times New Roman", serif; font-size: 5.4rem; line-height: 1; color: var(--gold-deep); }
+  .tq blockquote { margin: 0; font-size: .98rem; line-height: 1.68; color: var(--ink); }
+  .tq figcaption { display: flex; align-items: center; gap: 11px; margin-top: 18px; font-family: var(--round); font-weight: 700; color: var(--ink); }
+  .tq figcaption small { display: block; font-weight: 600; font-size: .78rem; color: var(--ink-dim); }
+  .tq-av { flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--round); font-weight: 800; font-size: 1.05rem; }
+  @media (prefers-reduced-motion: reduce) { .quotes .tq { transform: none; } }
   /* only one dropdown at a time: a clicked (focused) menu gives way to the one under the mouse */
   @media (min-width: 1081px) and (hover: hover) {
     nav.main:hover .dd:focus-within:not(:hover) .menu { display: none; }
@@ -831,6 +873,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <div class="inner">
     <h2 class="sec">More helpful reads</h2>
     <div class="agrid" style="margin-top:26px">
+<a class="acard" href="../../articles/beach-kinder-and-bush-kinder-learning-outdoors-in-altona/" data-topic="school-prep">
+  <div class="pic"><img src="../../img/articles/beach-kinder-and-bush-kinder-learning-outdoors-in-altona-card.jpg" alt="" loading="lazy" width="640" height="400"></div>
+  <div class="txt">
+    <div class="ameta"><span class="topic">School prep</span><span>30 November 2026</span></div>
+    <h2>Beach Kinder and Bush Kinder: Learning Outdoors in Altona</h2>
+    <p>Every week, our kindergarten children head out for Beach Kinder or Bush Kinder, changing between the two each term. Here’s what the program involves, what children learn outdoors, and why we think it matters.</p>
+    <span class="more">Read article · 3 min →</span>
+  </div>
+</a>
 <a class="acard" href="../../articles/what-parents-can-expect-during-their-childs-first-week-of-prep/" data-topic="school-prep">
   <div class="pic"><img src="../../img/articles/what-parents-can-expect-during-their-childs-first-week-of-prep-card.jpg" alt="" loading="lazy" width="640" height="400"></div>
   <div class="txt">
@@ -846,15 +897,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div class="ameta"><span class="topic">School prep</span><span>10 August 2026</span></div>
     <h2>How Kinder Helps Children Develop Independence Before School</h2>
     <p>One of the biggest changes children experience when they start primary school is the increased expectation to do things independently. From unpacking their own bag to following classroom routines, children are encouraged to…</p>
-    <span class="more">Read article · 3 min →</span>
-  </div>
-</a>
-<a class="acard" href="../../articles/how-to-prepare-your-child-emotionally-for-starting-school/" data-topic="school-prep">
-  <div class="pic"><img src="../../img/articles/how-to-prepare-your-child-emotionally-for-starting-school-card.jpg" alt="" loading="lazy" width="640" height="400"></div>
-  <div class="txt">
-    <div class="ameta"><span class="topic">School prep</span><span>24 November 2025</span></div>
-    <h2>How to Prepare Your Child Emotionally for Starting School</h2>
-    <p>Starting school is a big milestone, and while many children feel excited about the adventure ahead, it’s also completely normal for them to feel a little unsure. New routines, new people, and new expectations can feel…</p>
     <span class="more">Read article · 3 min →</span>
   </div>
 </a>

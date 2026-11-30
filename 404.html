@@ -21,7 +21,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* crafty palette sampled from the Tommy paper-craft photo:
        teal paper, cream card, mustard seaweed, coral pattern accents */
     --teal: #1CA9A6;
-    --teal-deep: #12807D;
+    --teal-deep: #0F726F;
     --teal-ink: #0E5A57;
     --gold: #F6CB5F;
     --gold-deep: #C29130;
@@ -31,7 +31,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --tint: #D2ECE8;
     --card: #FFFDF4;
     --ink: #2B4A44;
-    --ink-dim: #5F7A70;
+    --ink-dim: #506A62;
     --line: rgba(18, 128, 125, 0.28);
     /* hard offset shadow = stacked paper */
     --shadow: 5px 6px 0 -1px rgba(24, 84, 80, 0.14);
@@ -77,7 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
   .brand img { height: 54px; width: auto; display: block; }
   .brand .brandname { font-weight: 700; font-size: 1.02rem; line-height: 1.2; letter-spacing: 0.01em; }
-  .brand .brandname small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); }
+  .brand .brandname small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F6516; }
 
   nav.main { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
   nav.main a, nav.main button.navlink {
@@ -101,13 +101,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     outline: none;
   }
   .navcta {
-    background: var(--teal) !important;
+    background: var(--teal-deep) !important;
     color: #fff !important;
     padding: 9px 18px !important;
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
     box-shadow: 2px 3px 0 rgba(24, 84, 80, 0.3);
   }
-  .navcta:hover { background: var(--teal-deep) !important; }
+  .navcta:hover { background: var(--teal-ink) !important; }
 
   .dd { position: relative; }
   .dd .menu {
@@ -246,7 +246,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border-radius: 5px;
     transform: rotate(-1deg);
   }
-  .chip.sun { color: #8a6414; background: color-mix(in srgb, var(--gold) 55%, transparent); }
+  .chip.sun { color: #6E4F0E; background: color-mix(in srgb, var(--gold) 55%, transparent); }
 
   .ic {
     width: 46px; height: 46px;
@@ -499,8 +499,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transform: rotate(-0.8deg);
     transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
   }
-  .btn.solid { background: var(--teal); color: #fff; }
-  .btn.solid:hover { background: var(--teal-deep); transform: rotate(-0.8deg) translate(-1px, -3px); box-shadow: 5px 7px 0 rgba(24, 84, 80, 0.28); }
+  .btn.solid { background: var(--teal-deep); color: #fff; }
+  .btn.solid:hover { background: var(--teal-ink); transform: rotate(-0.8deg) translate(-1px, -3px); box-shadow: 5px 7px 0 rgba(24, 84, 80, 0.28); }
   .btn.soft { background: var(--gold); color: #6d4e0e; transform: rotate(0.7deg); }
   .btn.soft:hover { transform: rotate(0.7deg) translate(-1px, -3px); box-shadow: 5px 7px 0 rgba(24, 84, 80, 0.28); }
   .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }

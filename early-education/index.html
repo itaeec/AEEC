@@ -37,7 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     /* crafty palette sampled from the Tommy paper-craft photo:
        teal paper, cream card, mustard seaweed, coral pattern accents */
     --teal: #1CA9A6;
-    --teal-deep: #12807D;
+    --teal-deep: #0F726F;
     --teal-ink: #0E5A57;
     --gold: #F6CB5F;
     --gold-deep: #C29130;
@@ -47,7 +47,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --tint: #D2ECE8;
     --card: #FFFDF4;
     --ink: #2B4A44;
-    --ink-dim: #5F7A70;
+    --ink-dim: #506A62;
     --line: rgba(18, 128, 125, 0.28);
     /* hard offset shadow = stacked paper */
     --shadow: 5px 6px 0 -1px rgba(24, 84, 80, 0.14);
@@ -93,7 +93,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
   .brand img { height: 54px; width: auto; display: block; }
   .brand .brandname { font-weight: 700; font-size: 1.02rem; line-height: 1.2; letter-spacing: 0.01em; }
-  .brand .brandname small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); }
+  .brand .brandname small { display: block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8F6516; }
 
   nav.main { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
   nav.main a, nav.main button.navlink {
@@ -117,13 +117,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     outline: none;
   }
   .navcta {
-    background: var(--teal) !important;
+    background: var(--teal-deep) !important;
     color: #fff !important;
     padding: 9px 18px !important;
     border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
     box-shadow: 2px 3px 0 rgba(24, 84, 80, 0.3);
   }
-  .navcta:hover { background: var(--teal-deep) !important; }
+  .navcta:hover { background: var(--teal-ink) !important; }
 
   .dd { position: relative; }
   .dd .menu {
@@ -262,7 +262,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     border-radius: 5px;
     transform: rotate(-1deg);
   }
-  .chip.sun { color: #8a6414; background: color-mix(in srgb, var(--gold) 55%, transparent); }
+  .chip.sun { color: #6E4F0E; background: color-mix(in srgb, var(--gold) 55%, transparent); }
 
   .ic {
     width: 46px; height: 46px;
@@ -515,8 +515,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transform: rotate(-0.8deg);
     transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
   }
-  .btn.solid { background: var(--teal); color: #fff; }
-  .btn.solid:hover { background: var(--teal-deep); transform: rotate(-0.8deg) translate(-1px, -3px); box-shadow: 5px 7px 0 rgba(24, 84, 80, 0.28); }
+  .btn.solid { background: var(--teal-deep); color: #fff; }
+  .btn.solid:hover { background: var(--teal-ink); transform: rotate(-0.8deg) translate(-1px, -3px); box-shadow: 5px 7px 0 rgba(24, 84, 80, 0.28); }
   .btn.soft { background: var(--gold); color: #6d4e0e; transform: rotate(0.7deg); }
   .btn.soft:hover { transform: rotate(0.7deg) translate(-1px, -3px); box-shadow: 5px 7px 0 rgba(24, 84, 80, 0.28); }
   .btn:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
@@ -855,6 +855,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   });
 })();
 </script>
+<main id="main">
 
 <section class="ahero">
   <div class="inner">
@@ -882,6 +883,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <p>We're at 40 Sargood St, Altona, open Monday to Friday, 7am to 6pm. We'd love to show you around.</p>
   <div class="actions"><a class="btn solid" href="../index.html#contact">Book a tour</a><a class="btn soft" href="tel:0393985229">Call (03) 9398 5229</a></div>
 </div></div>
+</main>
 <svg class="wave to-foot" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path class="rip" d="M0,10.6 L52,9.0 L82,8.4 L125,20.0 L185,10.4 L214,14.3 L271,13.2 L335,10.1 L388,8.4 L430,19.1 L475,15.3 L533,21.4 L585,18.6 L629,8.6 L661,13.2 L713,8.7 L744,12.4 L777,15.0 L838,21.4 L875,16.7 L937,22.1 L996,18.2 L1033,22.1 L1090,18.7 L1146,11.6 L1196,20.7 L1251,9.2 L1285,15.5 L1333,18.2 L1392,15.1 L1432,11.9 L1440,15 L1440,44 L0,44 Z"/><path d="M0,19.6 L52,18.0 L82,17.4 L125,29.0 L185,19.4 L214,23.3 L271,22.2 L335,19.1 L388,17.4 L430,28.1 L475,24.3 L533,30.4 L585,27.6 L629,17.6 L661,22.2 L713,17.7 L744,21.4 L777,24.0 L838,30.4 L875,25.7 L937,31.1 L996,27.2 L1033,31.1 L1090,27.7 L1146,20.6 L1196,29.7 L1251,18.2 L1285,24.5 L1333,27.2 L1392,24.1 L1432,20.9 L1440,24 L1440,44 L0,44 Z"/></svg><footer class="site">
   <div class="inner">
     <div class="fbrand">

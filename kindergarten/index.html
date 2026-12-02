@@ -10,14 +10,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-KVWL6LB');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Kindergarten in Altona | Altona Early Education Centre</title>
-<meta name="description" content="Funded 3 and 4-year-old kindergarten in Altona, with qualified teachers, Beach and Bush Kinder and a play-based program integrated into long day care." />
+<title>Kindergarten in Altona | Free 3 &amp; 4-Year-Old Kinder</title>
+<meta name="description" content="Funded 3 and 4-year-old kinder in Altona: 15 hours a week, a $2,101 Free Kinder credit, qualified teachers, Beach and Bush Kinder, and care all year round." />
 <link rel="canonical" href="https://www.altonaearlyeducation.com.au/kindergarten/" />
 <meta name="geo.region" content="AU-VIC" />
 <meta name="geo.placename" content="Altona, Victoria" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Kindergarten in Altona | Altona Early Education Centre" />
-<meta property="og:description" content="Funded 3 and 4-year-old kindergarten in Altona, with qualified teachers, Beach and Bush Kinder and a play-based program integrated into long day care." />
+<meta property="og:title" content="Kindergarten in Altona | Free 3 &amp; 4-Year-Old Kinder" />
+<meta property="og:description" content="Funded 3 and 4-year-old kinder in Altona: 15 hours a week, a $2,101 Free Kinder credit, qualified teachers, Beach and Bush Kinder, and care all year round." />
 <meta property="og:url" content="https://www.altonaearlyeducation.com.au/kindergarten/" />
 <meta property="og:image" content="https://www.altonaearlyeducation.com.au/img/gallery/room-4/full/DSC05903-HDR.jpg" />
 <meta property="og:locale" content="en_AU" />
@@ -549,6 +549,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .bub.b4 { width: 12px; height: 12px; bottom: 6%; right: 18%; animation-delay: -5s; }
   @keyframes bob { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-14px);} }
 
+  .stage picture { display: contents; } /* desktop-only opener images: wrapper must not affect layout */
+  /* phones: no scroll opener; Tommy swims into the hero when the page loads, then floats */
+  .tommy-float { display: none; }
+  @media (max-width: 860px) {
+    .expander { display: none; }
+    .hero .logo-blob { display: none; }
+    .tommy-float { display: block; position: relative; z-index: 2; width: min(470px, 78vw); animation: tswim 1.1s cubic-bezier(.2,.8,.3,1) both; }
+    .tommy-float img { display: block; width: 100%; height: auto; filter: drop-shadow(0 16px 14px rgba(24, 84, 80, 0.28)); animation: tfloat 6s ease-in-out 1.1s infinite; will-change: transform; }
+  }
+  @keyframes tswim { from { opacity: 0; transform: translate(-60px, 24px) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  @keyframes tfloat { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-14px) rotate(1.5deg); } }
+  .hero .logo-side .bub { z-index: 1; }
+  @media (prefers-reduced-motion: reduce) { .tommy-float, .tommy-float img { animation: none; } }
   @media (prefers-reduced-motion: reduce) {
     .logo-blob, .bub, .sunburst .rays { animation: none; }
     .btn:hover { transform: none; }
@@ -636,7 +649,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   footer .inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
   footer .fbrand { display: flex; align-items: center; gap: 12px; font-family: var(--round); font-weight: 700; }
-  footer .fbrand img { height: 52px; }
+  footer .fbrand img { height: 52px; width: auto; }
   footer small { font-size: 0.8rem; color: var(--ink); }
   footer a { color: var(--teal-deep); font-weight: 700; text-decoration: underline; }
   .wave.to-foot path { fill: #FCEFC7; }
@@ -727,6 +740,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (min-width: 1081px) and (hover: hover) {
     nav.main:hover .dd:focus-within:not(:hover) .menu { display: none; }
   }
+  /* nearby suburbs links (contact section) */
+  .areas { margin-top: 30px; text-align: center; }
+  .areas h3 { margin: 0 0 6px; }
+  .areas p { margin: 0 auto; color: var(--ink-dim); }
+  .areas ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0; margin: 16px 0 0; }
+  .areas a { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 2px dashed rgba(28,169,166,.35); font-weight: 700; color: var(--ink); text-decoration: none; }
+  .areas a:hover { border-color: rgba(28,169,166,.8); }
+  .areas small { font-weight: 500; color: var(--ink-dim); margin-left: 4px; }
 </style>
 <style>
   /* ---- articles: shared ---- */
@@ -813,7 +834,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <header class="site">
   <div class="navwrap">
     <a class="brand" href="../index.html#top">
-      <img src="../img/brand/aeec-logo.png" alt="Altona Early Education Centre logo — a friendly teal turtle with a golden spiral shell" />
+      <img src="/img/brand/aeec-logo-sm.png" width="490" height="412" alt="Altona Early Education Centre logo — a friendly teal turtle with a golden spiral shell" />
       <span class="brandname">Altona<small>Early Education Centre</small></span>
     </a>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav">Menu ☰</button>
@@ -866,16 +887,49 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </section>
 <div class="afeature"><img src="../img/gallery/room-4/full/DSC05903-HDR.jpg" alt="The kindergarten room at Altona Early Education Centre" width="1200" height="675"></div>
 <article class="prose">
-<p>All children take part in a funded kindergarten program from the age of three, whether they are in our kindergarten or long day care program, so no child misses out.</p>
-<p>Our kindergarten teachers each bring their own strengths to the program, including literacy, Indigenous culture and caring for the land, language and culture, cooking and art.</p>
-<h2>Social and emotional learning</h2>
-<p>Our program recognises the importance of social and emotional intelligence. We embed the Zones of Regulation into our curriculum so children can recognise and manage their emotions, and support those around them. We also build social skills into everyday activities, and call on experts when early intervention is needed.</p>
+<p>All children from the age of three take part in our funded kindergarten program, whether they are enrolled in kinder or in long day care, so no child misses out. Kinder runs as part of our long day care, so families get a full day of care and a qualified kindergarten program in one place, all year round.</p>
+<h2>Funded 3 and 4-year-old kinder</h2>
+<p>Through the Victorian Government’s Free Kinder program, both our 3 and 4-year-old programs are funded.</p>
+<ul class="sfacts"><li><strong>15 hours a week</strong> of funded kinder in Room 3 (3-year-old kinder)</li><li><strong>15 hours a week</strong> of funded kinder in Room 4 (4-year-old kinder)</li><li><strong>$2,101 a year</strong> Free Kinder credit off your gap fee, and you keep your full Child Care Subsidy</li></ul>
+<p>Children enrolled in our 3 or 4-year-old kinder currently receive a Free Kinder credit of $2,101 over the year. It’s spread across the 40 weeks of the program, which works out to about $52.53 a week, and comes off your gap fee. Your Child Care Subsidy (CCS) entitlement stays the same.</p>
+<p><small>The Free Kinder amount is set by the Victorian Government and may change from year to year. We’ll confirm the current amount with you when you enrol.</small></p>
+<h2>Our two kinder rooms</h2>
+<p><strong>Room 3 – Kinder Readiness</strong> is for children aged 2.5 to 3.5 years, with space for 22 children. Our 3-year-old program is led by a qualified early childhood teacher (ECT), supported by a team of diploma-trained co-educators.</p>
+<p><strong>Room 4 – Kindergarten</strong> is for children aged 3.5 to 6 years, also with space for 22 children. Our 4-year-old program is led by a qualified early childhood teacher (ECT), with a focus on getting ready for school.</p>
+<p>Children who aren’t enrolled in kinder still take part in the kinder program every day, with a kindergarten teacher and children their own age. They’re never placed in a large mixed room without a structured program.</p>
+<p>Our kindergarten teachers each bring their own strengths to the program, including literacy, Indigenous culture and caring for the land, language and culture, cooking and art. See <a href="../our-rooms/">all our rooms</a>.</p>
+<h2>Why families choose our kinder</h2>
+<ul><li><strong>Teachers who know your child.</strong> Our teachers take the time to understand each child’s individual needs, get onto things early, and go the extra mile to support school readiness.</li><li><strong>Small, calm groups.</strong> There aren’t 100 children running around a big playground, so there’s more one-on-one time and children feel supported, calm and engaged.</li><li><strong>A second family.</strong> Children feel loved, supported and motivated to learn, surrounded by children their own age.</li><li><strong>Educators who stay.</strong> We don’t use agency staff, and our educators have been with us for the long term.</li><li><strong>Fresh meals.</strong> All meals are made in our own kitchen, fresh, not frozen.</li></ul>
 <h2>Beach Kinder and Bush Kinder</h2>
-<p>We run Beach Kinder and Bush Kinder, changing between the two each term. Both encourage children to explore their community and connect with nature and the world around them. The program also includes excursions and monthly incursions.</p>
+<p>Every week, our kinder children head out for Beach Kinder or Bush Kinder, changing between the two each term. Room 3 and Room 4 go on separate days. Both programs encourage children to explore their community and connect with nature, and educators use intentional teaching to help children understand and care for the environment. The program also includes excursions and monthly incursions. <a href="../articles/beach-kinder-and-bush-kinder-learning-outdoors-in-altona/">Read more about Beach and Bush Kinder</a>.</p>
+<h2>Social and emotional learning</h2>
+<p>Our program recognises the importance of social and emotional intelligence. We embed the <a href="../zones-of-regulation/">Zones of Regulation</a> into our curriculum so children can recognise and manage their emotions, and support those around them. We also build social skills into everyday activities, and call on experts when early intervention is needed.</p>
+<h2>Getting ready for school</h2>
+<p>Kinder is where children build the skills that make starting school easier: independence, confidence, friendships, following routines, and early literacy and numeracy through play. Read our guides to <a href="../articles/school-readiness-7-essential-skills-every-child-develops-before-prep/">school readiness</a> and <a href="../articles/how-kinder-helps-children-develop-independence-before-school/">building independence before school</a>.</p>
+<h2>Already at sessional kinder? We offer wrap-around care</h2>
+<p>Many families combine a sessional kinder with care at our centre. For example, children attend sessional kinder two days a week, spend two days with us, and have one day at home with family. Because we’re open all year round, we can also offer extra days during school holidays, when sessional kinders are closed.</p>
 <h2>A celebration of cultures</h2>
 <p>Altona and its surrounding suburbs are a wonderful melting pot of cultures, and our rooms enjoy celebrating traditions from around the world. The program is supported by the Early Years Learning Framework, with its five outcomes: identity, community, wellbeing, learning and communication.</p>
-<h2>All year round</h2>
-<p>Our program continues through school holidays, with our co-educators running it as directed by our kindergarten teacher. See <a href="../our-rooms/">our rooms</a> or <a href="../index.html#contact">book a tour</a>.</p>
+<h2>Enrolling for 2027</h2>
+<ol><li><strong>Book a tour</strong> to see the kinder rooms and meet the team.</li><li><strong>Join our waitlist</strong> by calling (03) 9398 5229 or <a href="../index.html#contact">getting in touch</a>.</li><li><strong>Ask about wrap-around care</strong> if your child is also attending a sessional kinder.</li></ol>
+<h2>Kindergarten questions</h2>
+<h3>Is kindergarten free?</h3>
+<p>Children in our 3 and 4-year-old kinder currently receive a Free Kinder credit of $2,101 a year, about $52.53 a week over the 40-week program. It comes off your gap fee, and you still receive your full Child Care Subsidy. The amount is set by the Victorian Government and may change each year, so we’ll confirm it when you enrol.</p>
+<h3>How many hours of kinder will my child get?</h3>
+<p>Both our 3-year-old (Room 3) and 4-year-old (Room 4) programs offer 15 hours of funded kinder a week.</p>
+<h3>What’s the difference between Room 3 and Room 4?</h3>
+<p>Room 3 is our 3-year-old kinder for children aged 2.5 to 3.5 years. Room 4 is our 4-year-old kinder for children aged 3.5 to 6 years, with a focus on getting ready for school. Each is led by its own qualified early childhood teacher.</p>
+<h3>My child isn’t enrolled in kinder. Do they miss out?</h3>
+<p>No. Every child aged three and over takes part in the kinder program with a kindergarten teacher and children their own age.</p>
+<h3>Can my child do kinder and long day care together?</h3>
+<p>Yes. Our kinder program is integrated into long day care, so your child takes part in kinder within their normal days at the centre, with care from 7am to 6pm.</p>
+<h3>Does kinder run during the school holidays?</h3>
+<p>Yes. We’re open all year round, and the program continues through school holidays, run by our co-educators as directed by our kindergarten teachers. We can also offer extra days when sessional kinder is closed.</p>
+<h3>Are meals provided?</h3>
+<p>Yes. All meals are made fresh in our own kitchen, never frozen. <a href="../our-kitchen/">See our kitchen</a>.</p>
+<h3>Do we need to live in Altona?</h3>
+<p>No. Families come to us from across the area, including <a href="../altona-meadows/">Altona Meadows</a>, <a href="../seaholme-childcare-kindergarten/">Seaholme</a>, <a href="../newport-childcare-centre/">Newport</a>, <a href="../williamstown-north-childcare/">Williamstown North</a> and <a href="../laverton-north-child-care/">Laverton</a>.</p>
+<p>Have another question? <a href="../index.html#contact">Book a tour</a> or call us on (03) 9398 5229.</p>
 
 <blockquote class="quote">“We love Altona Early Education Centre, and so does our three-year-old son who has been attending for 18 months. The staff are amazing, and we feel so comfortable leaving our child in their care. It’s a warm and nurturing environment for children to feel safe and thrive.”<br><strong>— Chelsea, parent</strong></blockquote>
 </article>
@@ -888,7 +942,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <svg class="wave to-foot" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path class="rip" d="M0,10.6 L52,9.0 L82,8.4 L125,20.0 L185,10.4 L214,14.3 L271,13.2 L335,10.1 L388,8.4 L430,19.1 L475,15.3 L533,21.4 L585,18.6 L629,8.6 L661,13.2 L713,8.7 L744,12.4 L777,15.0 L838,21.4 L875,16.7 L937,22.1 L996,18.2 L1033,22.1 L1090,18.7 L1146,11.6 L1196,20.7 L1251,9.2 L1285,15.5 L1333,18.2 L1392,15.1 L1432,11.9 L1440,15 L1440,44 L0,44 Z"/><path d="M0,19.6 L52,18.0 L82,17.4 L125,29.0 L185,19.4 L214,23.3 L271,22.2 L335,19.1 L388,17.4 L430,28.1 L475,24.3 L533,30.4 L585,27.6 L629,17.6 L661,22.2 L713,17.7 L744,21.4 L777,24.0 L838,30.4 L875,25.7 L937,31.1 L996,27.2 L1033,31.1 L1090,27.7 L1146,20.6 L1196,29.7 L1251,18.2 L1285,24.5 L1333,27.2 L1392,24.1 L1432,20.9 L1440,24 L1440,44 L0,44 Z"/></svg><footer class="site">
   <div class="inner">
     <div class="fbrand">
-      <img src="../img/brand/aeec-logo.png" alt="" aria-hidden="true" />
+      <img src="/img/brand/aeec-logo-sm.png" width="490" height="412" alt="" aria-hidden="true" />
       <span>Altona Early Education Centre</span>
     </div>
     <small>40 Sargood St, Altona VIC 3018 · (03) 9398 5229 · Where love and learning come together · <a href="https://www.altonaearlyeducation.com.au/">altonaearlyeducation.com.au</a></small>
